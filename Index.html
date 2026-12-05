@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>ZAMSS PAYMENT</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--line:#25334a;--muted:#94a3b8;--text:#f8fafc;--blue:#5b8cff;--cyan:#35d4c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1a3155 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:38px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071322;font-weight:900}.secure{color:#b7c5d8;font-size:12px;border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+.hero{margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);margin:0;max-width:580px}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.panel{background:linear-gradient(180deg,rgba(21,34,55,.97),rgba(16,27,44,.97));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 50px #0003}.panel h2{font-size:19px;margin:0 0 20px}
+label{display:block;color:#c7d2e2;font-size:13px;margin:15px 0 8px}input,select{width:100%;background:#0b1525;border:1px solid #2b3c55;border-radius:12px;padding:14px;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue)}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}.method{border:1px solid #2b3c55;background:#0b1525;border-radius:13px;padding:14px;text-align:left;color:white;cursor:pointer}.method.active{border-color:var(--cyan);background:#12313a}.method b{display:block;margin-bottom:4px}.method small{color:var(--muted)}
+button.primary{width:100%;margin-top:22px;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#071322;font-weight:900;font-size:15px;cursor:pointer}
+.summary{background:#0b1525;border:1px solid var(--line);border-radius:16px;padding:18px}.summary .big{font-size:27px;font-weight:850;margin:7px 0 3px}.muted{color:var(--muted);font-size:13px}.feature{display:flex;gap:12px;margin:18px 0;color:#dbe6f5;font-size:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:6px;flex:none}
+#result{display:none;margin-top:18px}.paybox{background:#0b1525;border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:14px;overflow-wrap:anywhere}.paybox img{display:block;max-width:220px;width:100%;margin:14px auto;border-radius:12px;background:white;padding:8px}.copy{background:#263b59;color:white;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:15px}.status{display:inline-block;border-radius:99px;padding:6px 10px;background:#59451a;color:#ffdc8a;font-size:11px;font-weight:800}
+footer{text-align:center;color:#718096;font-size:12px;margin-top:28px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.top{margin-bottom:28px}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">Z</div><span id="storeName">ZAMSS PAYMENT</span></div><div class="secure">● Secure checkout</div></header>
+<section class="hero"><div class="eyebrow">PAYMENT CENTER</div><h1>Bayar dengan mudah.<br><span style="color:var(--cyan)">Aman dan praktis.</span></h1><p id="tagline">Selesaikan pembayaran pesanan kamu melalui metode yang tersedia.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>Detail pembayaran</h2>
+<form id="orderForm">
+<label for="customer">Nama pembeli</label><input id="customer" maxlength="60" placeholder="Nama lengkap" required>
+<label for="item">Nama produk / layanan</label><input id="item" maxlength="100" placeholder="Contoh: Paket Premium" required>
+<label for="amount">Nominal pembayaran (Rp)</label><input id="amount" type="number" min="1000" max="100000000" step="1000" placeholder="Contoh: 25000" required>
+<label>Metode pembayaran</label>
+<div class="methods">
+<button type="button" class="method active" data-method="qris"><b>▦ QRIS</b><small>Scan melalui e-wallet / mobile banking</small></button>
+<button type="button" class="method" data-method="transfer"><b>⇄ Transfer bank</b><small>Transfer secara manual</small></button>
+</div>
+<button class="primary" id="submitBtn" type="submit">Buat pembayaran →</button>
+</form>
+<div id="result"></div>
+</section>
+<aside class="panel">
+<h2>Ringkasan layanan</h2>
+<div class="summary"><div class="muted">Metode pembayaran tersedia</div><div class="big">QRIS & Transfer</div><div class="muted">Konfirmasi pembayaran oleh admin</div></div>
+<div class="feature"><span class="dot"></span><div><b>Proses terarah</b><br><span class="muted">Nomor transaksi dibuat otomatis.</span></div></div>
+<div class="feature"><span class="dot"></span><div><b>Struk digital</b><br><span class="muted">Struk tersedia setelah pembayaran diverifikasi.</span></div></div>
+<div class="feature"><span class="dot"></span><div><b>Notifikasi Telegram</b><br><span class="muted">Tautkan pesanan ke bot agar struk dapat dikirim otomatis.</span></div></div>
+<p class="note">Jangan mengirim PIN, kata sandi, OTP, atau data login perbankan kepada siapa pun. Pastikan nama penerima dan nominal sesuai sebelum melakukan transfer.</p>
+</aside>
+</div>
+<footer>© <span id="year"></span> <span id="footerName">ZAMSS PAYMENT</span> · Payment service</footer>
+</div>
+<script>
+let selectedMethod = "qris";
+let config = {};
+const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.querySelectorAll(".method").forEach(btn => btn.addEventListener("click",()=>{
+  selectedMethod=btn.dataset.method;
+  document.querySelectorAll(".method").forEach(x=>x.classList.toggle("active",x===btn));
+}));
+
+async function loadConfig(){
+  try{
+    const r=await fetch("/api/config"); config=await r.json();
+    document.getElementById("storeName").textContent=config.storeName;
+    document.getElementById("footerName").textContent=config.storeName;
+    document.getElementById("tagline").textContent=config.tagline;
+  }catch(e){console.error(e)}
+}
+loadConfig();
+
+document.getElementById("orderForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=document.getElementById("submitBtn"), result=document.getElementById("result");
+  btn.disabled=true;btn.textContent="Memproses...";
+  result.style.display="block";result.innerHTML='<div class="paybox">Sedang membuat transaksi...</div>';
+  try{
+    const payload={
+      customer:document.getElementById("customer").value,
+      item:document.getElementById("item").value,
+      amount:Number(document.getElementById("amount").value),
+      method:selectedMethod
+    };
+    const response=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||"Gagal membuat transaksi.");
+    const o=data.order;
+    let payment="";
+    if(o.method==="qris"){
+      payment=`<div class="paybox"><b>Bayar menggunakan QRIS</b><img src="${escapeHtml(config.qrisImageUrl||"/qris.png")}" alt="QRIS toko" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<p class=muted>Gambar QRIS belum dipasang oleh admin.</p>')"><p class="muted">Nominal pembayaran: <b>${rupiah(o.amount)}</b></p><p class="note">Scan QRIS resmi toko dan pastikan nominal sesuai. Setelah membayar, simpan bukti transaksi untuk konfirmasi admin.</p></div>`;
+    }else{
+      payment=`<div class="paybox"><b>Transfer bank</b><p class="muted">${escapeHtml(config.bankName||"Bank")}</p><h3>${escapeHtml(config.bankAccountNumber||"-")} <button class="copy" onclick="copyText('${escapeJs(config.bankAccountNumber||"")}')">Salin</button></h3><p>Atas nama: <b>${escapeHtml(config.bankAccountName||"-")}</b></p><p>Total: <b>${rupiah(o.amount)}</b></p></div>`;
+    }
+    const botLink=data.telegramStartUrl?`<a class="primary" style="display:block;text-align:center;text-decoration:none" href="${data.telegramStartUrl}" target="_blank" rel="noopener">Hubungkan Telegram untuk menerima struk</a>`:`<p class="note">Bot Telegram belum dikonfigurasi.</p>`;
+    result.innerHTML=`<div class="paybox"><span class="status">MENUNGGU PEMBAYARAN</span><h3>Transaksi dibuat!</h3><p class="muted">Nomor transaksi</p><b>${o.id}</b><p>${escapeHtml(o.item)} · ${rupiah(o.amount)}</p>${payment}${botLink}<p class="note">Setelah membayar, hubungi admin toko dan kirim bukti pembayaran. Struk lunas hanya diterbitkan setelah admin memverifikasi pembayaran.</p><a href="${data.receiptUrl}" target="_blank" rel="noopener">Lihat halaman status transaksi</a></div>`;
+    document.getElementById("orderForm").reset();
+  }catch(err){result.innerHTML=`<div class="paybox" style="color:#ff9b9b">${escapeHtml(err.message)}</div>`}
+  finally{btn.disabled=false;btn.textContent="Buat pembayaran →"}
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeJs(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+function copyText(s){navigator.clipboard?.writeText(s).then(()=>alert("Nomor rekening disalin.")).catch(()=>alert(s))}
+</script>
+</body>
+  </html>
